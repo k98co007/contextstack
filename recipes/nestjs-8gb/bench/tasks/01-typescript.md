@@ -1,0 +1,1 @@
+Write a TypeScript module (strict mode) that exports a generic function `groupBy<T, K extends PropertyKey>(items: readonly T[], key: (item: T) => K): Record<K, T[]>` and a generic `Result<T, E>` discriminated union type with helper functions `ok`, `err`, `map`, and `unwrapOr`. Include a short usage example at the bottom. Output only a single ```ts code block, no external imports.
