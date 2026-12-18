@@ -1,0 +1,5 @@
+# generated locally: built from the official docs by kb/build_kb.py (not redistributed)
+kb/kb.txt
+checkers/node_modules/
+out/
+__pycache__/

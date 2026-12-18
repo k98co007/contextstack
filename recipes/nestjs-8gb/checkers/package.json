@@ -1,0 +1,21 @@
+{
+  "name": "contextstack-nestjs-checkers",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Objective checks for model answers: strict tsc against real NestJS/TypeORM/ioredis typings, Liquibase YAML structure, OpenSearch JSON shape.",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "@nestjs/common": "^11.2.14",
+    "@nestjs/core": "^11.2.14",
+    "@types/node": "^26.6.12",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
+    "ioredis": "^6.2.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "typeorm": "^1.1.4",
+    "typescript": "^5.9.3",
+    "yaml": "^2.9.1"
+  }
+}
