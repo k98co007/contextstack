@@ -39,7 +39,7 @@ foreach ($f in $cfg.llama_cpp.windows) { $items += [pscustomobject]@{ url = $f.u
 foreach ($f in $cfg.model.files) {
     $items += [pscustomobject]@{ url = "https://huggingface.co/$($cfg.model.repo)/resolve/main/$($f.path)"; sha256 = $f.sha256; size = [int64]$f.size; out = (Join-Path $models ([IO.Path]::GetFileName($f.path))) }
 }
-$need = 0; foreach ($i in $items) { $have = 0; if (Test-Path $i.out) { $have = (Get-Item $i.out).Length }; $need += [math]::Max(0, $i.size - $have) }
+$need = [int64]0; foreach ($i in $items) { [int64]$have = 0; if (Test-Path $i.out) { $have = (Get-Item $i.out).Length }; $need += [math]::Max([int64]0, $i.size - $have) }   # int64: the files are > 2 GB
 $free = (Get-PSDrive -Name (Split-Path -Qualifier $Dir).TrimEnd(":")).Free
 Write-Host ("Download still needed: {0} GB, free on {1}: {2} GB" -f (GB $need), (Split-Path -Qualifier $Dir), (GB $free))
 if ($free -lt $need + 2GB) { Write-Warning "Not enough free disk space (need download + 2 GB)."; exit 1 }
