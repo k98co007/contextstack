@@ -9,8 +9,12 @@ Two backends:
 | HF transformers (direct KV-cache crop) | `from contextstack import ContextStack` | `torch`, `transformers` |
 | llama.cpp `llama-server` (HTTP, prompt-cache reuse) | `from contextstack.backends import LlamaServerStack` | a running `llama-server`, no torch |
 
-Worked example: a fully local NestJS / TypeORM / PostgreSQL coding agent on an 8 GB GPU ->
-[recipes/nestjs-8gb](recipes/nestjs-8gb/README.md).
+Worked examples, fully local NestJS / TypeScript coding:
+
+| recipe | PC | model | held-out tasks |
+|---|---|---|---|
+| [recipes/nestjs-8gb](recipes/nestjs-8gb/README.md) | 8 GB GPU + 32 GB RAM | Qwen4-35B-A3B UD-Q4_K_M | 28/28 |
+| [recipes/nestjs-6gb](recipes/nestjs-6gb/README.md) | 6 GB GPU + 16 GB RAM (older PCs) | Qwen4-35B-A3B UD-IQ2_XXS | 26/28 |
 
 ## HF transformers backend
 
