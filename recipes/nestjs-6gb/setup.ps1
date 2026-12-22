@@ -52,9 +52,13 @@ function Get-Verified($i) {
         Remove-Item $i.out
     }
     Write-Host "downloading $($i.url) ($(GB $i.size) GB)"
+    # Windows PowerShell 5.1 turns curl's progress output into a terminating error under "Stop" when output is redirected.
+    # The size and sha256 checks below still catch a failed download. The setting is local to this function.
+    $ErrorActionPreference = "Continue"
     for ($try = 1; $try -le 5 -and -not ((Test-Path $i.out) -and (Get-Item $i.out).Length -eq $i.size); $try++) {
         & curl.exe -L --fail --retry 5 --retry-delay 5 -C - -o $i.out $i.url   # resumes after a dropped connection
     }
+    $ErrorActionPreference = "Stop"
     if (-not ((Test-Path $i.out) -and (Get-Item $i.out).Length -eq $i.size)) { throw "download incomplete: $($i.url) (re-run setup.ps1 to resume)" }
     $h = (Get-FileHash $i.out -Algorithm SHA256).Hash.ToLower()
     if ($h -ne $i.sha256) { Remove-Item $i.out; throw "sha256 mismatch for $($i.out): got $h, expected $($i.sha256). The file was deleted; re-run." }
