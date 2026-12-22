@@ -71,7 +71,7 @@ RTX 4060 8GB와 i5-13600KF에서 측정했습니다.
 - VRAM **6GB 이상** NVIDIA GPU, 드라이버 **551.61 이상**(CUDA 12.4). Linux용 릴리스는 CUDA 12.8을 씁니다.
 - RAM **16GB 이상**. 서버를 돌리는 동안에는 브라우저 등 무거운 앱을 닫아 두세요.
 - 디스크 여유 **약 25GB**: 모델 두 파일과 llama.cpp. SSD를 강하게 권합니다.
-- Windows 10/11, PowerShell 5.1 이상. Linux 스크립트(`setup.sh`, `start-server.sh`)는 작성만 했고 **시험하지 않았습니다**.
+- Windows 10(1803 이상)/11, PowerShell 5.1 이상. Linux 스크립트(`setup.sh`, `start-server.sh`)는 작성만 했고 **시험하지 않았습니다**.
 - `fixloop`과 bench에는 Python 3.9+, Node.js 18+, git이 필요합니다.
 
 ## 빠른 시작 (Windows)

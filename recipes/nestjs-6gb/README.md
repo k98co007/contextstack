@@ -72,7 +72,7 @@ tasks it scored 12/28: removing experts loses far more than 2-bit quantization.
 - An NVIDIA GPU with **6 GB+ VRAM** and driver **551.61+** (CUDA 12.4). On Linux the release uses CUDA 12.8.
 - **16 GB+ RAM**. Close browsers and other heavy apps while the server runs.
 - **~25 GB free disk** for the two model files and llama.cpp. An SSD is strongly recommended.
-- Windows 10/11 with PowerShell 5.1+. The Linux scripts (`setup.sh`, `start-server.sh`) are written but **untested**.
+- Windows 10 (1803 or later) / 11 with PowerShell 5.1+. The Linux scripts (`setup.sh`, `start-server.sh`) are written but **untested**.
 - For `fixloop` and the bench: Python 3.9+, Node.js 18+, git.
 
 ## Quick start (Windows)

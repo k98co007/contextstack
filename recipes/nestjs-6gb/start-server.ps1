@@ -18,4 +18,5 @@ if (-not (Test-Path $pf)) { throw "$pf not found: run setup.ps1 first" }
 $p = Get-Content $pf -Raw | ConvertFrom-Json
 if ($NCpuMoe -le 0) { $NCpuMoe = if ($NoMtp) { $p.n_cpu_moe - 2 } else { $p.n_cpu_moe } }
 if ($Threads -le 0) { $Threads = $p.threads }
+$ErrorActionPreference = "Continue"  # llama-server logs to stderr; "Stop" would end it in PowerShell 5.1 when output is redirected
 & (Join-Path $PSScriptRoot "..\nestjs-8gb\start-server.ps1") -Model $p.model -Server $p.server -NCpuMoe $NCpuMoe -Threads $Threads -Port $Port -NoMtp:$NoMtp
