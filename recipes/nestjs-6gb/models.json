@@ -1,0 +1,22 @@
+{
+  "_comment": "Pinned downloads for setup.ps1 / setup.sh. Both model files are Unsloth's published UD-IQ2_XXS quant of Qwen4-35B-A3B (Apache-2.0), used unmodified.",
+  "llama_cpp": {
+    "version": "b13398",
+    "windows": [
+      { "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13398/llama-b13398-bin-win-cuda-12.4-x64.zip", "sha256": "0b24dca81f1ee3b7a9df03a08d92b1ca923d8fa97338394f74f3e998d3351650", "size": 390098557 },
+      { "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13398/cudart-llama-bin-win-cuda-12.4-x64.zip", "sha256": "8c79a9b226de4b3cacfd1f83d24f962d0773be79f1e7b75c6af4ded7e32ae1d6", "size": 391443627 }
+    ],
+    "linux": [
+      { "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13398/llama-b13398-bin-ubuntu-cuda-12.8-x64.tar.gz", "sha256": "d17f30805eb4c25e641f0f79ebfd352b3ec98ede8644b3d89a342535a9032626", "size": 242968350 },
+      { "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13398/cudart-llama-b13398-bin-ubuntu-cuda-12.8-x64.tar.gz", "sha256": "ae9553af5a5d851a10774f7335701f765d00eec29e7c62905615867c04c792e5", "size": 594379598 }
+    ]
+  },
+  "model": {
+    "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+    "files": [
+      { "path": "UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf", "sha256": "a3279790ac5ed52479275f9d7877f473f98261620541184d51a46d4414e2cc3b", "size": 11876524128 },
+      { "path": "UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00002-of-00002.gguf", "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4", "size": 11520258240 }
+    ]
+  },
+  "server": { "n_cpu_moe": 31, "n_cpu_moe_no_mtp": 29, "min_vram_gb": 6, "min_ram_gb": 16 }
+}

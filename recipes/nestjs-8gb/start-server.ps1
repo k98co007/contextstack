@@ -8,6 +8,7 @@ param(
     [int]$Ctx = 32768,
     [int]$Port = 8080,
     [string]$Server = "llama-server",
+    [int]$Threads = 0,            # 0 = llama.cpp default; the 6 GB recipe passes the physical core count
     [switch]$NoMtp
 )
 $argv = @(
@@ -21,6 +22,7 @@ $argv = @(
     "--jinja",                    # model's own chat template (thinking on/off switch)
     "--host", "127.0.0.1", "--port", "$Port"
 )
+if ($Threads -gt 0) { $argv += @("-t", "$Threads") }
 if (-not $NoMtp) { $argv += @("--spec-type", "draft-mtp") }   # built-in multi-token-prediction drafter: +40% generation speed
 Write-Host "$Server $($argv -join ' ')"
 & $Server @argv
